@@ -1,0 +1,468 @@
+{
+  "kanban": {
+    "cardCounter": 11,
+    "columnOrder": [
+      "col-1",
+      "col-2",
+      "col-3",
+      "col-4"
+    ],
+    "columns": {
+      "col-1": {
+        "id": "col-1",
+        "title": "To Do",
+        "accentColor": "#64748b",
+        "cardIds": [
+          "card-1",
+          "card-2",
+          "card-3"
+        ]
+      },
+      "col-2": {
+        "id": "col-2",
+        "title": "In Progress",
+        "accentColor": "#7c3aed",
+        "cardIds": [
+          "card-4",
+          "card-7",
+          "card-5"
+        ]
+      },
+      "col-3": {
+        "id": "col-3",
+        "title": "In Review",
+        "accentColor": "#0ea5e9",
+        "cardIds": [
+          "card-1784891572266-ucn6h",
+          "card-8",
+          "card-6"
+        ]
+      },
+      "col-4": {
+        "id": "col-4",
+        "title": "Done",
+        "accentColor": "#10b981",
+        "cardIds": [
+          "card-9",
+          "card-10"
+        ]
+      }
+    },
+    "cards": {
+      "card-1": {
+        "id": "card-1",
+        "number": 1,
+        "columnId": "col-1",
+        "priority": "urgent",
+        "title": "Algorithms – Dynamic Programming PS #4",
+        "description": "Multiple DP problems due this week: subset sum, LIS, coin change, and edit distance.",
+        "dueDate": "2026-07-24",
+        "labels": [
+          {
+            "id": "l2",
+            "name": "Exam Prep",
+            "color": "red"
+          },
+          {
+            "id": "l1",
+            "name": "Assignment",
+            "color": "blue"
+          }
+        ],
+        "assignee": {
+          "id": "a1",
+          "name": "Alex Kim",
+          "initials": "AK",
+          "avatarColor": "#7c3aed"
+        },
+        "checklist": [
+          {
+            "id": "c1-1",
+            "text": "Requirements clearly defined",
+            "checked": true
+          },
+          {
+            "id": "c1-2",
+            "text": "Assigned to a team member",
+            "checked": true
+          },
+          {
+            "id": "c1-3",
+            "text": "Resources / materials gathered",
+            "checked": false
+          }
+        ]
+      },
+      "card-2": {
+        "id": "card-2",
+        "number": 2,
+        "columnId": "col-1",
+        "priority": "high",
+        "title": "Machine Learning Final Project Report",
+        "description": "Build and evaluate a classification model on the provided dataset. Include precision, recall, and F1 metrics.",
+        "dueDate": "2026-08-15",
+        "labels": [
+          {
+            "id": "l3",
+            "name": "Group Project",
+            "color": "purple"
+          }
+        ],
+        "assignee": {
+          "id": "a2",
+          "name": "Jordan Lee",
+          "initials": "JL",
+          "avatarColor": "#0ea5e9"
+        },
+        "checklist": [
+          {
+            "id": "c2-1",
+            "text": "Requirements clearly defined",
+            "checked": false
+          },
+          {
+            "id": "c2-2",
+            "text": "Assigned to a team member",
+            "checked": true
+          },
+          {
+            "id": "c2-3",
+            "text": "Resources / materials gathered",
+            "checked": false
+          }
+        ]
+      },
+      "card-3": {
+        "id": "card-3",
+        "number": 3,
+        "columnId": "col-1",
+        "priority": "medium",
+        "title": "Computer Networks – Socket Programming Lab",
+        "dueDate": "2026-08-06",
+        "labels": [
+          {
+            "id": "l4",
+            "name": "Lab Report",
+            "color": "green"
+          }
+        ],
+        "assignee": {
+          "id": "a3",
+          "name": "Sam Chen",
+          "initials": "SC",
+          "avatarColor": "#10b981"
+        },
+        "checklist": [
+          {
+            "id": "c3-1",
+            "text": "Requirements clearly defined",
+            "checked": false
+          },
+          {
+            "id": "c3-2",
+            "text": "Assigned to a team member",
+            "checked": false
+          },
+          {
+            "id": "c3-3",
+            "text": "Resources / materials gathered",
+            "checked": false
+          }
+        ]
+      },
+      "card-4": {
+        "id": "card-4",
+        "number": 4,
+        "columnId": "col-2",
+        "priority": "urgent",
+        "title": "Software Eng. Group Sprint 2 Report",
+        "description": "Document sprint velocity, retrospective findings, and updated backlog priorities for supervisor review.",
+        "dueDate": "2026-07-25",
+        "labels": [
+          {
+            "id": "l3",
+            "name": "Group Project",
+            "color": "purple"
+          }
+        ],
+        "assignee": {
+          "id": "a4",
+          "name": "Riley Park",
+          "initials": "RP",
+          "avatarColor": "#f59e0b"
+        },
+        "checklist": [
+          {
+            "id": "c4-1",
+            "text": "Work / implementation complete",
+            "checked": true
+          },
+          {
+            "id": "c4-2",
+            "text": "Self-reviewed — no obvious errors",
+            "checked": false
+          },
+          {
+            "id": "c4-3",
+            "text": "Notes or documentation added",
+            "checked": false
+          }
+        ]
+      },
+      "card-5": {
+        "id": "card-5",
+        "number": 5,
+        "columnId": "col-2",
+        "priority": "high",
+        "title": "Database Systems – ER Diagram Design",
+        "description": "Design normalized schema for the e-library system. Must include 3NF normalization proof.",
+        "dueDate": "2026-07-29",
+        "labels": [
+          {
+            "id": "l1",
+            "name": "Assignment",
+            "color": "blue"
+          }
+        ],
+        "assignee": {
+          "id": "a1",
+          "name": "Alex Kim",
+          "initials": "AK",
+          "avatarColor": "#7c3aed"
+        },
+        "checklist": [
+          {
+            "id": "c5-1",
+            "text": "Work / implementation complete",
+            "checked": true
+          },
+          {
+            "id": "c5-2",
+            "text": "Self-reviewed — no obvious errors",
+            "checked": true
+          },
+          {
+            "id": "c5-3",
+            "text": "Notes or documentation added",
+            "checked": false
+          }
+        ]
+      },
+      "card-6": {
+        "id": "card-6",
+        "number": 6,
+        "columnId": "col-3",
+        "priority": "medium",
+        "title": "UI/UX Case Study – Mobile Health App",
+        "description": "Research, wireframes, user testing sessions, and final prototype. Adding to portfolio.",
+        "dueDate": "2026-08-03",
+        "labels": [
+          {
+            "id": "l5",
+            "name": "Portfolio",
+            "color": "pink"
+          }
+        ],
+        "assignee": {
+          "id": "a2",
+          "name": "Jordan Lee",
+          "initials": "JL",
+          "avatarColor": "#0ea5e9"
+        },
+        "checklist": [
+          {
+            "id": "cl-1784898285479-0xe93",
+            "text": "Peer review or feedback received",
+            "checked": false
+          },
+          {
+            "id": "cl-1784898285479-9qehx",
+            "text": "All feedback addressed",
+            "checked": false
+          },
+          {
+            "id": "cl-1784898285479-uo4ef",
+            "text": "Final version ready to submit",
+            "checked": false
+          }
+        ]
+      },
+      "card-7": {
+        "id": "card-7",
+        "number": 7,
+        "columnId": "col-2",
+        "priority": "high",
+        "title": "OS Lab – Process Scheduling Simulator",
+        "description": "Implement and benchmark FCFS, SJF, and Round Robin schedulers in C. Include Gantt chart output.",
+        "dueDate": "2026-07-27",
+        "labels": [
+          {
+            "id": "l4",
+            "name": "Lab Report",
+            "color": "green"
+          }
+        ],
+        "assignee": {
+          "id": "a3",
+          "name": "Sam Chen",
+          "initials": "SC",
+          "avatarColor": "#10b981"
+        },
+        "checklist": [
+          {
+            "id": "cl-1784898256080-49zu0",
+            "text": "Work / implementation complete",
+            "checked": false
+          },
+          {
+            "id": "cl-1784898256080-yzfme",
+            "text": "Self-reviewed — no obvious errors",
+            "checked": false
+          },
+          {
+            "id": "cl-1784898256080-9twij",
+            "text": "Notes or documentation added",
+            "checked": false
+          }
+        ]
+      },
+      "card-8": {
+        "id": "card-8",
+        "number": 8,
+        "columnId": "col-3",
+        "priority": "low",
+        "title": "Linear Algebra – Problem Set #7",
+        "labels": [
+          {
+            "id": "l1",
+            "name": "Assignment",
+            "color": "blue"
+          }
+        ],
+        "assignee": {
+          "id": "a1",
+          "name": "Alex Kim",
+          "initials": "AK",
+          "avatarColor": "#7c3aed"
+        },
+        "checklist": [
+          {
+            "id": "c8-1",
+            "text": "Peer review or feedback received",
+            "checked": true
+          },
+          {
+            "id": "c8-2",
+            "text": "All feedback addressed",
+            "checked": false
+          },
+          {
+            "id": "c8-3",
+            "text": "Final version ready to submit",
+            "checked": false
+          }
+        ]
+      },
+      "card-9": {
+        "id": "card-9",
+        "number": 9,
+        "columnId": "col-4",
+        "priority": "medium",
+        "title": "Technical Interview Prep – Trees & Graphs",
+        "description": "Reviewed inorder/preorder/postorder traversal and BFS/DFS. Completed 14 LeetCode problems.",
+        "labels": [
+          {
+            "id": "l6",
+            "name": "Self Study",
+            "color": "yellow"
+          }
+        ],
+        "assignee": {
+          "id": "a4",
+          "name": "Riley Park",
+          "initials": "RP",
+          "avatarColor": "#f59e0b"
+        },
+        "checklist": [
+          {
+            "id": "c9-1",
+            "text": "Submitted or handed in",
+            "checked": true
+          },
+          {
+            "id": "c9-2",
+            "text": "Confirmed as complete",
+            "checked": true
+          }
+        ]
+      },
+      "card-10": {
+        "id": "card-10",
+        "number": 10,
+        "columnId": "col-4",
+        "priority": "low",
+        "title": "Research Summary – Transformer Architecture",
+        "description": "Summarized \"Attention Is All You Need\" and two follow-up papers for NLP seminar.",
+        "labels": [
+          {
+            "id": "l7",
+            "name": "Research",
+            "color": "cyan"
+          }
+        ],
+        "assignee": {
+          "id": "a2",
+          "name": "Jordan Lee",
+          "initials": "JL",
+          "avatarColor": "#0ea5e9"
+        },
+        "checklist": [
+          {
+            "id": "c10-1",
+            "text": "Submitted or handed in",
+            "checked": true
+          },
+          {
+            "id": "c10-2",
+            "text": "Confirmed as complete",
+            "checked": true
+          }
+        ]
+      },
+      "card-1784891572266-ucn6h": {
+        "id": "card-1784891572266-ucn6h",
+        "title": "sample 1",
+        "description": "sample1",
+        "priority": "medium",
+        "labels": [],
+        "dueDate": "2026-08-07",
+        "assignee": {
+          "id": "a2",
+          "name": "Jordan Lee",
+          "initials": "JL",
+          "avatarColor": "#0ea5e9"
+        },
+        "columnId": "col-3",
+        "number": 11,
+        "checklist": [
+          {
+            "id": "cl-1784891572266-mpmye",
+            "text": "Peer review or feedback received",
+            "checked": false
+          },
+          {
+            "id": "cl-1784891572266-h26f5",
+            "text": "All feedback addressed",
+            "checked": false
+          },
+          {
+            "id": "cl-1784891572266-uazox",
+            "text": "Final version ready to submit",
+            "checked": false
+          }
+        ]
+      }
+    }
+  },
+  "$schema": "./node_modules/json-server/schema.json"
+}
