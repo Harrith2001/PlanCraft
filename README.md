@@ -1,20 +1,25 @@
-# KanbanFlow
+# PlanCraft
 
-A drag-and-drop Kanban board built with React 19, TypeScript, and @dnd-kit. Showcases stateful UI with a context + reducer pattern, cross-column drag-and-drop, and a clean dark design system.
+A cinematic drag-and-drop Kanban board built with React 19, TypeScript, and @dnd-kit. Features checklist-gated column transitions, backend persistence, and a dark cinematic UI with aurora gradients.
 
-![KanbanFlow Board](https://via.placeholder.com/800x450/0d0d0f/7c3aed?text=KanbanFlow)
+![PlanCraft Board](https://via.placeholder.com/800x450/03030a/7c3aed?text=PlanCraft)
+
+## Live Demo
+
+[harrith2001.github.io/PlanCraft](https://harrith2001.github.io/PlanCraft)
 
 ## Features
 
-- **Drag & Drop** — Reorder cards within a column and move them across columns using @dnd-kit
-- **Priority Filtering** — Filter cards by Urgent / High / Medium / Low with animated dim effect
+- **Drag & Drop** — Reorder cards within columns and move them across columns using @dnd-kit
+- **Gated Column Moves** — Cards can only move forward when all checklist criteria are met; backward when at least one is unchecked
+- **Backend Persistence** — json-server REST API stores state; localStorage as fallback
+- **Priority Filtering** — Filter by Urgent / High / Medium / Low with animated dim effect
 - **Search** — Real-time card search across all columns
+- **Card Detail Drawer** — Expand any card to edit checklist, move between columns, update details
 - **Add / Delete Cards** — Modal form with title, description, priority, due date, assignee, and labels
 - **Add / Delete Columns** — Dynamic column management with color-coded accents
-- **Due Date Indicators** — Color-coded (overdue, due soon, upcoming)
-- **Assignee Avatars** — Color-coded initials per team member
-- **Label Badges** — Multi-color tag system per card
-- **Zero runtime errors** — Full TypeScript, clean build
+- **Due Date Indicators** — Color-coded overdue, due soon, upcoming
+- **Cinematic UI** — Aurora gradients, film grain, vignette, glass cards, rejection shake animation
 
 ## Tech Stack
 
@@ -24,30 +29,35 @@ A drag-and-drop Kanban board built with React 19, TypeScript, and @dnd-kit. Show
 | Build | Vite 8 |
 | Styling | Tailwind CSS v4 |
 | Drag & Drop | @dnd-kit/core + @dnd-kit/sortable |
+| Backend | json-server |
 | Icons | Lucide React |
 | State | React Context + useReducer |
 
 ## Folder Structure
 
 ```
-src/
-├── components/
-│   ├── BoardColumn/      # Column with droppable area + header
-│   ├── BoardHeader/      # Top nav: search, filters, add column
-│   ├── KanbanCard/       # Sortable card with priority, labels, due date
-│   ├── AddCardModal/     # Modal form for creating cards
-│   ├── CardBadge/        # Colored label pill
-│   └── PriorityBadge/   # Priority dot indicator
-├── context/
-│   └── KanbanContext.tsx # Global state with useReducer
-├── data/
-│   └── initialData.ts    # Seed data — cards, columns, assignees, labels
-├── hooks/
-│   └── useKanban.ts      # Context consumer hook
-├── types/
-│   └── kanban.types.ts   # All TypeScript interfaces
-└── utils/
-    └── kanban.utils.ts   # Date helpers, priority/label config maps
+kanban-board/
+├── index.html                  # Vite HTML entry
+├── db.json                     # json-server database
+└── src/
+    ├── main.tsx
+    ├── App.tsx                 # Board + DnD logic
+    ├── styles/
+    │   └── index.css           # Cinematic theme, animations
+    ├── components/
+    │   ├── index.ts            # Barrel export
+    │   ├── AddCardModal/
+    │   ├── BoardColumn/
+    │   ├── BoardHeader/
+    │   ├── CardBadge/
+    │   ├── CardDetailDrawer/
+    │   ├── KanbanCard/
+    │   └── PriorityBadge/
+    ├── context/                # KanbanContext — state + API persistence
+    ├── hooks/                  # useKanban
+    ├── types/                  # kanban.types.ts
+    ├── utils/                  # kanban.utils.ts
+    └── data/                   # initialData.ts
 ```
 
 ## State Architecture
@@ -62,20 +72,18 @@ interface KanbanState {
 }
 ```
 
-Actions: `ADD_CARD` | `UPDATE_CARD` | `DELETE_CARD` | `MOVE_CARD` | `REORDER_CARD` | `ADD_COLUMN` | `DELETE_COLUMN`
-
-Cross-column drops are handled in `onDragOver` (live state update), same-column reorders in `onDragEnd`.
+Actions: `ADD_CARD` | `UPDATE_CARD` | `DELETE_CARD` | `MOVE_CARD` | `REORDER_CARD` | `ADD_COLUMN` | `DELETE_COLUMN` | `LOAD_STATE`
 
 ## Getting Started
 
 ```bash
 npm install
-npm run dev
+npm run dev:full    # starts Vite + json-server together
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
+Open [http://localhost:5173](http://localhost:5173). json-server runs on port 3001.
 
 ```bash
-npm run build   # production build
-npm run preview # preview the build
+npm run build       # production build
+npm run preview     # preview the build
 ```
