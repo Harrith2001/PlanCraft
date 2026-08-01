@@ -39,6 +39,7 @@ export interface Column {
   title: string
   accentColor: string
   cardIds: string[]
+  criteria: string[]
 }
 
 export interface KanbanState {
@@ -67,4 +68,5 @@ export type KanbanAction =
   | { type: 'REMOVE_CHECKLIST_ITEM'; payload: { cardId: string; itemId: string } }
   | { type: 'ADD_COLUMN'; payload: Column }
   | { type: 'DELETE_COLUMN'; payload: string }
+  | { type: 'UPDATE_COLUMN'; payload: { columnId: string; criteria: string[] } }
   | { type: 'LOAD_STATE'; payload: KanbanState }

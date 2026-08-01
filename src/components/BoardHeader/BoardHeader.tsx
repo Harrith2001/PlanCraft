@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Search, Plus, LayoutGrid } from 'lucide-react'
 import type { Priority } from '../../types/kanban.types'
 import { useKanban } from '../../hooks/useKanban'
-import { generateId, COLUMN_ACCENT_COLORS } from '../../utils/kanban.utils'
+import { ColumnModal } from '../ColumnModal'
 
 const PRIORITY_FILTERS: Array<{ value: Priority | 'all'; label: string; dot?: string }> = [
   { value: 'all',    label: 'All' },
@@ -20,25 +20,12 @@ interface BoardHeaderProps {
 }
 
 export function BoardHeader({ filterPriority, onFilterChange, searchQuery, onSearchChange }: BoardHeaderProps) {
-  const { state, dispatch } = useKanban()
-  const [showAddColumn, setShowAddColumn] = useState(false)
-  const [newColTitle, setNewColTitle]     = useState('')
+  const { state } = useKanban()
+  const [showColumnModal, setShowColumnModal] = useState(false)
 
   const totalCards   = Object.keys(state.cards).length
   const totalColumns = state.columnOrder.length
   const urgentCount  = Object.values(state.cards).filter((c) => c.priority === 'urgent').length
-
-  const handleAddColumn = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!newColTitle.trim()) return
-    const color = COLUMN_ACCENT_COLORS[totalColumns % COLUMN_ACCENT_COLORS.length]
-    dispatch({
-      type: 'ADD_COLUMN',
-      payload: { id: generateId('col'), title: newColTitle.trim(), accentColor: color, cardIds: [] },
-    })
-    setNewColTitle('')
-    setShowAddColumn(false)
-  }
 
   return (
     <header
@@ -149,60 +136,35 @@ export function BoardHeader({ filterPriority, onFilterChange, searchQuery, onSea
         </div>
 
         {/* Add Column */}
-        {showAddColumn ? (
-          <form onSubmit={handleAddColumn} className="flex items-center gap-2 flex-shrink-0">
-            <input
-              autoFocus
-              type="text"
-              value={newColTitle}
-              onChange={(e) => setNewColTitle(e.target.value)}
-              placeholder="Column name"
-              onKeyDown={(e) => e.key === 'Escape' && setShowAddColumn(false)}
-              className="rounded-xl px-3 py-1.5 text-[11px] text-slate-200 placeholder-slate-600 w-36 focus:outline-none"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(124,58,237,0.45)' }}
-            />
-            <button
-              type="submit"
-              className="px-3 py-1.5 text-white text-[11px] font-semibold rounded-xl transition-colors cursor-pointer"
-              style={{ background: 'linear-gradient(135deg, rgba(124,58,237,0.95), rgba(79,70,229,0.9))' }}
-            >
-              Add
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowAddColumn(false)}
-              className="px-2.5 py-1.5 text-[11px] rounded-xl transition-colors cursor-pointer text-slate-600 hover:text-slate-400"
-            >
-              Cancel
-            </button>
-          </form>
-        ) : (
-          <button
-            onClick={() => setShowAddColumn(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold
-              transition-all duration-150 cursor-pointer flex-shrink-0
-              focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-violet-500/50"
-            style={{
-              color: '#64748b',
-              border: '1px solid rgba(255,255,255,0.07)',
-              background: 'rgba(255,255,255,0.02)',
-            }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget as HTMLButtonElement
-              el.style.borderColor = 'rgba(124,58,237,0.45)'
-              el.style.background  = 'rgba(124,58,237,0.08)'
-              el.style.color       = '#a78bfa'
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget as HTMLButtonElement
-              el.style.borderColor = 'rgba(255,255,255,0.07)'
-              el.style.background  = 'rgba(255,255,255,0.02)'
-              el.style.color       = '#64748b'
-            }}
-          >
-            <Plus size={12} />
-            Add Column
-          </button>
+        <button
+          onClick={() => setShowColumnModal(true)}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold
+            transition-all duration-150 cursor-pointer flex-shrink-0
+            focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-violet-500/50"
+          style={{
+            color: '#64748b',
+            border: '1px solid rgba(255,255,255,0.07)',
+            background: 'rgba(255,255,255,0.02)',
+          }}
+          onMouseEnter={(e) => {
+            const el = e.currentTarget as HTMLButtonElement
+            el.style.borderColor = 'rgba(124,58,237,0.45)'
+            el.style.background  = 'rgba(124,58,237,0.08)'
+            el.style.color       = '#a78bfa'
+          }}
+          onMouseLeave={(e) => {
+            const el = e.currentTarget as HTMLButtonElement
+            el.style.borderColor = 'rgba(255,255,255,0.07)'
+            el.style.background  = 'rgba(255,255,255,0.02)'
+            el.style.color       = '#64748b'
+          }}
+        >
+          <Plus size={12} />
+          Add Column
+        </button>
+
+        {showColumnModal && (
+          <ColumnModal mode="create" onClose={() => setShowColumnModal(false)} />
         )}
       </div>
     </header>

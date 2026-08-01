@@ -10,8 +10,7 @@ function kanbanReducer(state: KanbanState, action: KanbanAction): KanbanState {
       const { card, columnId } = action.payload
       const column = state.columns[columnId]
       const number = state.cardCounter + 1
-      const colIndex = state.columnOrder.indexOf(columnId)
-      const checklist = buildDefaultChecklist(colIndex, state.columnOrder.length)
+      const checklist = buildDefaultChecklist(column.criteria)
       const newCard: Card = { ...card, number, checklist }
       return {
         ...state,
@@ -136,6 +135,17 @@ function kanbanReducer(state: KanbanState, action: KanbanAction): KanbanState {
         ...state,
         columns: { ...state.columns, [col.id]: col },
         columnOrder: [...state.columnOrder, col.id],
+      }
+    }
+
+    case 'UPDATE_COLUMN': {
+      const { columnId, criteria } = action.payload
+      return {
+        ...state,
+        columns: {
+          ...state.columns,
+          [columnId]: { ...state.columns[columnId], criteria },
+        },
       }
     }
 

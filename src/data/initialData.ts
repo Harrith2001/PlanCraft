@@ -180,24 +180,43 @@ export const initialState: KanbanState = {
       title: 'To Do',
       accentColor: '#64748b',
       cardIds: ['card-1', 'card-2', 'card-3'],
+      criteria: [
+        'Requirements clearly defined',
+        'Assigned to a team member',
+        'Resources / materials gathered',
+      ],
     },
     'col-2': {
       id: 'col-2',
       title: 'In Progress',
       accentColor: '#7c3aed',
       cardIds: ['card-4', 'card-5', 'card-6'],
+      criteria: [
+        'Work / implementation complete',
+        'Self-reviewed — no obvious errors',
+        'Notes or documentation added',
+      ],
     },
     'col-3': {
       id: 'col-3',
       title: 'In Review',
       accentColor: '#0ea5e9',
       cardIds: ['card-7', 'card-8'],
+      criteria: [
+        'Peer review or feedback received',
+        'All feedback addressed',
+        'Final version ready to submit',
+      ],
     },
     'col-4': {
       id: 'col-4',
       title: 'Done',
       accentColor: '#10b981',
       cardIds: ['card-9', 'card-10'],
+      criteria: [
+        'Submitted or handed in',
+        'Confirmed as complete',
+      ],
     },
   },
   columnOrder: ['col-1', 'col-2', 'col-3', 'col-4'],

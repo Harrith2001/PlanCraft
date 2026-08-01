@@ -1,4 +1,5 @@
 export { AddCardModal } from './AddCardModal'
+export { ColumnModal } from './ColumnModal'
 export { BoardColumn } from './BoardColumn'
 export { BoardHeader } from './BoardHeader'
 export { CardBadge } from './CardBadge'

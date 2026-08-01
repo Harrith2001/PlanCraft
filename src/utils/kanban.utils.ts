@@ -91,9 +91,6 @@ export const DONE_CHECKLIST_TEXTS = [
   'Confirmed as complete',
 ]
 
-export function buildDefaultChecklist(colIndex: number, totalCols: number): ChecklistItem[] {
-  const texts = colIndex >= totalCols - 1
-    ? DONE_CHECKLIST_TEXTS
-    : (COLUMN_CHECKLIST_TEXTS[colIndex] ?? [])
-  return texts.map((text) => ({ id: generateId('cl'), text, checked: false }))
+export function buildDefaultChecklist(criteria: string[]): ChecklistItem[] {
+  return criteria.map((text) => ({ id: generateId('cl'), text, checked: false }))
 }

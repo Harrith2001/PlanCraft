@@ -16,6 +16,11 @@
           "card-1",
           "card-2",
           "card-3"
+        ],
+        "criteria": [
+          "Requirements clearly defined",
+          "Assigned to a team member",
+          "Resources / materials gathered"
         ]
       },
       "col-2": {
@@ -26,6 +31,11 @@
           "card-4",
           "card-7",
           "card-5"
+        ],
+        "criteria": [
+          "Work / implementation complete",
+          "Self-reviewed — no obvious errors",
+          "Notes or documentation added"
         ]
       },
       "col-3": {
@@ -36,6 +46,11 @@
           "card-1784891572266-ucn6h",
           "card-8",
           "card-6"
+        ],
+        "criteria": [
+          "Peer review or feedback received",
+          "All feedback addressed",
+          "Final version ready to submit"
         ]
       },
       "col-4": {
@@ -45,6 +60,10 @@
         "cardIds": [
           "card-9",
           "card-10"
+        ],
+        "criteria": [
+          "Submitted or handed in",
+          "Confirmed as complete"
         ]
       }
     },

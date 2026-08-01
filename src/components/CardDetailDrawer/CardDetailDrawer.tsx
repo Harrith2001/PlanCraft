@@ -181,8 +181,7 @@ export function CardDetailDrawer({ cardId, originRect, onClose }: CardDetailDraw
         targetIndex: targetCol.cardIds.length,
       },
     })
-    const newColIndex = state.columnOrder.indexOf(targetColId)
-    const newChecklist = buildDefaultChecklist(newColIndex, state.columnOrder.length)
+    const newChecklist = buildDefaultChecklist(targetCol.criteria)
     dispatch({ type: 'UPDATE_CARD', payload: { cardId: card.id, updates: { checklist: newChecklist } } })
     onClose()
   }

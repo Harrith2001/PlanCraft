@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { useDroppable } from '@dnd-kit/core'
-import { Plus, MoreHorizontal, Trash2 } from 'lucide-react'
+import { Plus, MoreHorizontal, Trash2, ListChecks } from 'lucide-react'
 import type { Column, Priority } from '../../types/kanban.types'
 import { KanbanCard } from '../KanbanCard'
 import { AddCardModal } from '../AddCardModal'
+import { ColumnModal } from '../ColumnModal'
 import { useKanban } from '../../hooks/useKanban'
 
 interface BoardColumnProps {
@@ -20,6 +21,7 @@ export function BoardColumn({ column, filterPriority, searchQuery, onCardClick, 
   const { state, dispatch } = useKanban()
   const [showAddCard, setShowAddCard] = useState(false)
   const [showMenu, setShowMenu] = useState(false)
+  const [showCriteriaModal, setShowCriteriaModal] = useState(false)
 
   const { setNodeRef, isOver } = useDroppable({ id: column.id })
 
@@ -89,6 +91,14 @@ export function BoardColumn({ column, filterPriority, searchQuery, onCardClick, 
                     border: '1px solid rgba(255,255,255,0.07)',
                   }}
                 >
+                  <button
+                    onClick={() => { setShowCriteriaModal(true); setShowMenu(false) }}
+                    className="flex items-center gap-2 w-full px-3 py-2 text-xs text-slate-400
+                      hover:bg-white/5 transition-colors cursor-pointer"
+                  >
+                    <ListChecks size={12} />
+                    Edit criteria
+                  </button>
                   <button
                     onClick={handleDeleteColumn}
                     className="flex items-center gap-2 w-full px-3 py-2 text-xs text-red-400
@@ -175,6 +185,10 @@ export function BoardColumn({ column, filterPriority, searchQuery, onCardClick, 
 
       {showAddCard && (
         <AddCardModal columnId={column.id} onClose={() => setShowAddCard(false)} />
+      )}
+
+      {showCriteriaModal && (
+        <ColumnModal mode="edit" columnId={column.id} onClose={() => setShowCriteriaModal(false)} />
       )}
     </div>
   )

@@ -162,8 +162,7 @@ function Board() {
 
     // Committed cross-column move: rebuild checklist to new column's criteria
     if (originColId && finalColId !== originColId) {
-      const colIndex = s.columnOrder.indexOf(finalColId)
-      const newChecklist = buildDefaultChecklist(colIndex, s.columnOrder.length)
+      const newChecklist = buildDefaultChecklist(s.columns[finalColId].criteria)
       dispatch({ type: 'UPDATE_CARD', payload: { cardId: activeId, updates: { checklist: newChecklist } } })
     }
 
