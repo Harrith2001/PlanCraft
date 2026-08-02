@@ -29,6 +29,7 @@
         "accentColor": "#7c3aed",
         "cardIds": [
           "card-4",
+          "card-8",
           "card-7",
           "card-5"
         ],
@@ -44,7 +45,6 @@
         "accentColor": "#0ea5e9",
         "cardIds": [
           "card-1784891572266-ucn6h",
-          "card-8",
           "card-6"
         ],
         "criteria": [
@@ -348,7 +348,7 @@
       "card-8": {
         "id": "card-8",
         "number": 8,
-        "columnId": "col-3",
+        "columnId": "col-2",
         "priority": "low",
         "title": "Linear Algebra – Problem Set #7",
         "labels": [
@@ -366,18 +366,18 @@
         },
         "checklist": [
           {
-            "id": "c8-1",
-            "text": "Peer review or feedback received",
-            "checked": true
-          },
-          {
-            "id": "c8-2",
-            "text": "All feedback addressed",
+            "id": "cl-1785675667652-f2lgf",
+            "text": "Work / implementation complete",
             "checked": false
           },
           {
-            "id": "c8-3",
-            "text": "Final version ready to submit",
+            "id": "cl-1785675667652-2ji97",
+            "text": "Self-reviewed — no obvious errors",
+            "checked": false
+          },
+          {
+            "id": "cl-1785675667652-64jrd",
+            "text": "Notes or documentation added",
             "checked": false
           }
         ]

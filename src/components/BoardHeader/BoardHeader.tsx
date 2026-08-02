@@ -53,7 +53,6 @@ export function BoardHeader({ filterPriority, onFilterChange, searchQuery, onSea
           </div>
           <div className="flex flex-col leading-none gap-0.5">
             <span className="text-[14px] font-bold text-white tracking-tight">PlanCraft</span>
-            <span className="text-[10px] text-slate-600 tracking-widest uppercase font-medium">CS Final Year</span>
           </div>
         </div>
 
